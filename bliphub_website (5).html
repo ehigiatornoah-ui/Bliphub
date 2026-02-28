@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BlipHub - Roblox Scripts</title>
+  <style>
+    /* 🌌 Animated Gradient Background */
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #e5e7eb;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(-45deg, #0f172a, #020617, #1e293b, #020617);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* ✨ Floating Glow Circles */
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.4;
+      animation: float 20s infinite alternate ease-in-out;
+    }
+
+    .glow:nth-child(1) {
+      width: 300px;
+      height: 300px;
+      background: #22c55e;
+      top: 10%;
+      left: 15%;
+    }
+
+    .glow:nth-child(2) {
+      width: 250px;
+      height: 250px;
+      background: #3b82f6;
+      bottom: 15%;
+      right: 10%;
+      animation-duration: 25s;
+    }
+
+    @keyframes float {
+      from { transform: translateY(0) translateX(0); }
+      to { transform: translateY(-40px) translateX(30px); }
+    }
+
+    /* 📦 Main Container */
+    .container {
+      position: relative;
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+      animation: fadeIn 0.8s ease;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 {
+      margin-bottom: 5px;
+      font-size: 2.2rem;
+      letter-spacing: 1px;
+    }
+
+    .tagline {
+      color: #9ca3af;
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .price {
+      font-size: 1.6rem;
+      margin: 15px 0;
+      color: #22c55e;
+      font-weight: bold;
+    }
+
+    .button {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      text-decoration: none;
+      color: white;
+      font-weight: bold;
+    }
+
+    .paypal { background: #0070ba; }
+    .paypal:hover { transform: scale(1.05); background: #005ea6; }
+
+    .robux { background: #ef4444; }
+    .robux:hover { transform: scale(1.05); background: #dc2626; }
+
+    footer {
+      margin-top: 20px;
+      font-size: 0.85rem;
+      color: #6b7280;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <!-- ✨ Background Glow Effects -->
+  <div class="glow"></div>
+  <div class="glow"></div>
+
+  <div class="container">
+    <h1>BlipHub</h1>
+    <div class="tagline">Simple & affordable Roblox scripts</div>
+
+    <div class="price">€5 per script</div>
+    <div class="price">or 600 Robux</div>
+
+    <!-- PayPal Button -->
+    <a class="button paypal" href="https://www.paypal.com/paypalme/NoahEhigiator" target="_blank">
+      Pay with PayPal
+    </a>
+
+    <!-- Robux Button -->
+    <a class="button robux" href="https://www.roblox.com/users/WillowBan3Build3r201/profile" target="_blank" onclick="copyUsername()">
+      Pay with Robux
+    </a>
+
+    <footer>
+      1️⃣ Purchase via PayPal or donate 600 Robux using the Game Pass on my profile.<br>
+      2️⃣ Take a screenshot as proof.<br>
+      3️⃣ Send proof in the Discord server to <b>aishiy.</b><br>
+      4️⃣ Receive your script after verification.
+    </footer>
+  </div>
+  <script>
+    function copyUsername() {
+      const username = "WillowBan3Build3r201";
+      navigator.clipboard.writeText(username);
+      alert("Username added to clipboard. Donate and send proof.");
+    }
+  </script>
+</body>
+</html>
